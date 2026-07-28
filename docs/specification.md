@@ -49,6 +49,36 @@ qui porte un **cas limite** documente au moins un comportement aux bornes.
 | EXG-013 | Toute modification d'une demande après enregistrement est tracée avec son auteur et son horodatage | oui | non |
 | EXG-014 | Les pièces justificatives sont conservées 5 ans après la décision, puis purgées automatiquement | oui | oui |
 
+### 3.1 Lot 2 — extension du périmètre
+
+Exigences ajoutées par la délibération du 15 juillet 2026, qui étend le
+périmètre à l'instruction complète, à la vie de la commission, au suivi de
+l'enveloppe et à la conformité des données. Elles suivent la même convention de
+traçabilité que celles du lot 1 : l'identifiant `EXG-<numéro>` fait foi.
+
+| Identifiant | Libellé | Testable | Cas limite |
+|---|---|---|---|
+| EXG-018 | Le dossier de demande liste les pièces justificatives obligatoires selon la nature de l'aide | oui | oui |
+| EXG-019 | Une demande incomplète est mise en attente de pièces et relancée automatiquement à J+15 | oui | oui |
+| EXG-020 | L'agent rattache une demande à un foyer existant par recherche sur le nom et la date de naissance | oui | non |
+| EXG-021 | Le montant sollicité est contrôlé contre le barème annuel de la nature d'aide demandée | oui | oui |
+| EXG-022 | Toute notification de refus porte les voies et délais de recours applicables | oui | non |
+| EXG-023 | Le demandeur forme un recours gracieux dans les deux mois suivant la notification | oui | oui |
+| EXG-024 | Une décision favorable produit un ordre de paiement transmis au logiciel financier | oui | non |
+| EXG-025 | La notification est adressée par courriel quand le demandeur en a déclaré un, par courrier sinon | oui | oui |
+| EXG-026 | Les demandes orientées en commission sont regroupées dans un ordre du jour daté | oui | non |
+| EXG-027 | La commission ne délibère qu'à partir de quatre membres présents | oui | oui |
+| EXG-028 | Le procès-verbal de séance reprend, pour chaque demande, l'avis social et la décision prise | oui | non |
+| EXG-029 | Un membre de commission ne prend pas part à la décision concernant un proche | oui | oui |
+| EXG-030 | L'enveloppe annuelle est suivie par nature d'aide, et non seulement en montant global | oui | non |
+| EXG-031 | Une attribution qui dépasserait l'enveloppe de la nature d'aide est bloquée et signalée au responsable | oui | oui |
+| EXG-032 | Le solde de l'enveloppe est recalculé après toute annulation d'aide | oui | oui |
+| EXG-033 | Le service produit un état hebdomadaire des demandes en attente de pièces | oui | non |
+| EXG-034 | Le délai moyen d'instruction est calculé par nature d'aide sur les demandes closes | oui | oui |
+| EXG-035 | Les données d'un demandeur sont purgées 5 ans après sa dernière décision | oui | oui |
+| EXG-036 | Toute consultation d'un dossier est journalisée avec l'agent, la date et le motif | oui | non |
+| EXG-037 | L'export des données d'un foyer est réservé aux agents habilités du service instructeur | oui | oui |
+
 ## 4. Cas limites explicités
 
 - **EXG-002** — Un foyer déclarant des charges supérieures à ses ressources
@@ -76,6 +106,41 @@ qui porte un **cas limite** documente au moins un comportement aux bornes.
 - **EXG-014** — La purge ne s'applique pas aux pièces d'une demande faisant
   l'objet d'un recours en cours : la conservation est prolongée jusqu'à la
   clôture du recours.
+- **EXG-018** — Une nature d'aide dont la liste de pièces n'est pas encore
+  arrêtée par le service ne rend pas le dossier complet par défaut : elle
+  suspend le contrôle et signale le dossier à l'instruction.
+- **EXG-019** — La relance à J+15 n'est envoyée qu'une fois. Une demande restée
+  incomplète 30 jours après la mise en attente est classée sans suite, avec
+  notification au demandeur.
+- **EXG-021** — Le barème applicable est celui de l'année de RÉCEPTION de la
+  demande, non celui de l'année de décision : une demande déposée en décembre
+  et décidée en janvier reste contrôlée au barème de l'année de dépôt.
+- **EXG-023** — Le délai de deux mois court à compter de la date de réception
+  de la notification par le demandeur, non de sa date d'envoi. Un recours reçu
+  hors délai est enregistré et déclaré irrecevable, jamais refusé sans trace.
+- **EXG-025** — Un demandeur ayant déclaré une adresse électronique invalide
+  (retour en erreur du serveur de messagerie) bascule sur la voie courrier :
+  l'échec d'envoi ne vaut pas notification.
+- **EXG-027** — Le quorum s'apprécie à l'ouverture de la séance. Le départ d'un
+  membre en cours de séance ne remet pas en cause les décisions déjà prises,
+  mais suspend les suivantes.
+- **EXG-029** — Le déport d'un membre est inscrit au procès-verbal, y compris
+  lorsqu'aucun lien n'a finalement été retenu : la traçabilité de la question
+  posée fait partie de la décision.
+- **EXG-031** — Le blocage s'applique à l'enveloppe de la nature d'aide, pas à
+  l'enveloppe globale : un solde global positif ne rouvre pas une enveloppe de
+  nature épuisée.
+- **EXG-032** — Une annulation postérieure à la clôture de l'exercice ne
+  réabonde pas l'enveloppe de l'année en cours : elle est imputée à l'exercice
+  d'origine et signalée au contrôle de gestion.
+- **EXG-034** — Une demande close sans décision (classement sans suite,
+  désistement) sort du calcul du délai moyen : la compter comme un délai nul
+  ferait passer un abandon pour une instruction rapide.
+- **EXG-035** — La purge est bloquée tant qu'un recours est en cours sur l'une
+  des décisions du demandeur, comme pour les pièces justificatives (EXG-014).
+- **EXG-037** — Un agent habilité mais affecté à un autre service instructeur
+  n'exporte pas : l'habilitation par rôle ne suffit pas, le périmètre
+  d'affectation s'y ajoute.
 
 ## 5. Exigences non fonctionnelles
 
@@ -97,8 +162,9 @@ distinct et ne doit pas être instruit ici.
 
 ## 7. Critères d'acceptation du lot
 
-Le lot est réputé livré lorsque les quatorze exigences fonctionnelles sont
-couvertes au sens de la section 1, que les trois exigences non fonctionnelles
+Le lot est réputé livré lorsque les trente-quatre exigences fonctionnelles
+(quatorze au lot 1, vingt au lot 2) sont couvertes au sens de la section 1,
+qu'aucune n'est livrée sans test la nommant, que les trois exigences non fonctionnelles
 sont mesurées et documentées, et qu'aucune exigence n'est marquée « à
 préciser ». Toute exigence ajoutée après le gel du périmètre dégrade le critère
 de stabilité dans le calcul de la readiness de spécification.
